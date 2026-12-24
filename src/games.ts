@@ -39,9 +39,9 @@ export const GAMES: Game[] = [
     port: 5181,
     name: { fr: 'Oracle Hextech', en: 'Hextech Oracle' },
     topic: { fr: 'League of Legends', en: 'League of Legends' },
-    count: 23,
+    count: 25,
     text: { fr: 'Devine le champion à sa réplique, à ses runes ou à un bout d’illustration.', en: 'Guess the champion from a quote, a set of runes or a corner of artwork.' },
-    also: { fr: 'Avec une fonderie, des coffres et 72 succès.', en: 'With a foundry, chests and 72 achievements.' },
+    also: { fr: 'Avec une conquête, une ligue, des cartes et 92 succès.', en: 'With a conquest, a league, cards and 92 achievements.' },
     colors: ['#0b2540', '#d9a441', '#ffe9b0'],
     progress: () => {
       const s = json('hx:stats:v1');
@@ -54,9 +54,9 @@ export const GAMES: Game[] = [
     port: 5182,
     name: { fr: 'Hautes Herbes', en: 'Tall Grass' },
     topic: { fr: 'Pokémon', en: 'Pokémon' },
-    count: 20,
+    count: 21,
     text: { fr: 'Reconnais les 1 025 Pokémon à leur cri, leur silhouette ou leur fiche.', en: 'Name all 1,025 Pokémon from a cry, a silhouette or a Pokédex entry.' },
-    also: { fr: 'Avec un jardin, un album et 82 succès.', en: 'With a garden, an album and 82 achievements.' },
+    also: { fr: 'Avec des captures, des combats, neuf îles et 105 succès.', en: 'With catching, battles, nine isles and 105 achievements.' },
     colors: ['#1d8a4e', '#ffd23f', '#ffffff'],
     progress: () => {
       const s = json('hh:stats:v1');
