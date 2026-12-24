@@ -98,11 +98,12 @@ h1 { font-size: clamp(3.4rem, 8.6vw, 7.2rem); color: #fff; margin-left: -.03em; 
 .flyers, .scores { padding: 5rem 2rem; }
 .flyers { background: var(--plum); color: #fff; }
 .flyers > *, .scores > * { max-width: 1116px; margin-inline: auto; }
+.flyers > * { max-width: 1320px; }
 h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); margin-bottom: 2rem; }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
 .grid a { display: flex; flex-direction: column; gap: .7rem; padding: 0 1.4rem 1.4rem; color: var(--g3); background: var(--g1); text-decoration: none; transition: transform .18s; }
 .grid a:nth-child(1) { transform: rotate(-1.2deg); }
-.grid a:nth-child(3) { transform: rotate(1.2deg); }
+.grid a:nth-child(4) { transform: rotate(1.2deg); }
 .grid a:hover { transform: translateY(-8px); }
 .shot { margin: 0 -1.4rem .6rem; aspect-ratio: 4/3; border-bottom: 8px solid var(--g2); }
 h3 { font-size: 1.65rem; }
@@ -120,6 +121,7 @@ footer p { max-width: 70ch; margin: 0 auto; }
 footer p + p { margin-top: .8rem; }
 footer p, .scores p { text-wrap: pretty; }
 
+@media (max-width: 1160px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 48rem; } }
 @media (max-width: 860px) {
   .room { grid-template-columns: 1fr; justify-items: center; padding: 4.2rem 1.25rem 0; min-height: 0; row-gap: 1.75rem; }
   .top { left: 1.25rem; top: .75rem; }

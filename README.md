@@ -1,14 +1,15 @@
 # La Borne
 
-Le portail de trois jeux de devinettes gratuits, présenté comme une borne d'arcade : on tourne le manche pour choisir, on appuie sur le bouton pour jouer. En français et en anglais.
+Le portail de quatre jeux de devinettes gratuits, présenté comme une borne d'arcade : on tourne le manche pour choisir, on appuie sur le bouton pour jouer. En français et en anglais.
 
 | Jeu | Thème | Dossier attendu |
 | --- | --- | --- |
-| **Oracle Hextech** | League of Legends, 23 jeux | `../oracle-hextech/` |
-| **Hautes Herbes** | Pokémon, 20 jeux | `../hautes-herbes/` |
+| **Oracle Hextech** | League of Legends, 25 jeux | `../oracle-hextech/` |
+| **Hautes Herbes** | Pokémon, 21 jeux | `../hautes-herbes/` |
 | **Escales** | Géographie, 26 jeux | `../escales/` |
+| **Apogée** | Espace, 40 jeux | `../apogee/` |
 
-Chaque jeu possède un lien de retour vers la borne. Les quatre sites sont faits pour être hébergés côte à côte : les liens sont relatifs, il n'y a aucune adresse à configurer.
+Chaque jeu possède un lien de retour vers la borne. Les cinq sites sont faits pour être hébergés côte à côte : les liens sont relatifs, il n'y a aucune adresse à configurer.
 
 ## Détails
 
@@ -31,7 +32,7 @@ npm run dev      # http://localhost:5184
 npm run build    # vérifie les types et construit le site dans dist/
 ```
 
-En local, le portail cherche les jeux sur les ports 5181, 5182 et 5183.
+En local, le portail cherche les jeux sur les ports 5181, 5182, 5183 et 5185.
 
 Le workflow `.github/workflows/deploy.yml` publie le site sur GitHub Pages à chaque envoi sur `main`.
 

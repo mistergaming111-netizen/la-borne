@@ -5,7 +5,7 @@ import { isMuted, setMuted, start, tick, tilt } from './sound';
 
 const CALM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const firstLang = (): Lang => {
-  for (const k of ['bn:lang', 'hx:lang', 'hh:lang', 'es:lang']) {
+  for (const k of ['bn:lang', 'hx:lang', 'hh:lang', 'es:lang', 'ap:lang']) {
     const v = localStorage.getItem(k);
     if (v === 'fr' || v === 'en') return v;
   }
@@ -73,7 +73,7 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = L('La Borne, trois jeux de devinettes', 'La Borne, three guessing games');
+    document.title = L('La Borne, quatre jeux de devinettes', 'La Borne, four guessing games');
   }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
   // Le bouton « retour » du navigateur peut rendre la page telle quelle : on la réarme.
   useEffect(() => {
@@ -107,7 +107,7 @@ export function App() {
 
           <div className="pitch">
             <h1>La Borne</h1>
-            <p className="lead">{L('Trois jeux de devinettes, gratuits et sans inscription. Tourne le manche, appuie sur le bouton.', 'Three guessing games, free, with no sign-up. Move the stick, press the button.')}</p>
+            <p className="lead">{L('Quatre jeux de devinettes, gratuits et sans inscription. Tourne le manche, appuie sur le bouton.', 'Four guessing games, free, with no sign-up. Move the stick, press the button.')}</p>
             <div className="picks" role="group" aria-label={L('Choisir un jeu', 'Pick a game')}>
               {GAMES.map((x, n) => (
                 <button key={x.id} aria-pressed={n === i} style={vars(x)} onClick={() => choose(n)} data-testid={`pick-${x.id}`}>

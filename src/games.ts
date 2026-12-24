@@ -75,6 +75,18 @@ export const GAMES: Game[] = [
     colors: ['#1b6ca8', '#ff5a3c', '#ffffff'],
     progress: () => total(json('es:score'), json('es:modes')),
   },
+  {
+    id: 'rocket',
+    repo: 'apogee',
+    port: 5185,
+    name: { fr: 'Apogée', en: 'Apogee' },
+    topic: { fr: 'Espace', en: 'Space' },
+    count: 40,
+    text: { fr: 'Reconnais 128 astres, des lunes de Jupiter jusqu’au trou noir TON 618.', en: 'Recognise 128 objects, from Jupiter’s moons to the black hole TON 618.' },
+    also: { fr: 'Avec une fusée à construire, une base sur Mars et les 88 constellations.', en: 'With a rocket to build, a base on Mars and all 88 constellations.' },
+    colors: ['#c23a1a', '#f5b731', '#fff4dc'],
+    progress: () => total(json('ap:score'), json('ap:modes')),
+  },
 ];
 
 /** Les jeux sont voisins du portail sur le même hébergement, ou sur leur port en local. */

@@ -1,6 +1,6 @@
 import { LAND } from './land';
 
-export type Scene = 'crystal' | 'grass' | 'globe';
+export type Scene = 'crystal' | 'grass' | 'globe' | 'rocket';
 export const W = 160;
 export const H = 120;
 
@@ -158,4 +158,62 @@ function globe(c: C, t: number) {
   }
 }
 
-export const draw: Record<Scene, (c: C, t: number) => void> = { crystal, grass, globe };
+/** Fusée d'affiche rétro, vue de face. */
+const ROCKET = ['......rr......', '.....rrRR.....', '....rrrRRR....', '....rrrRRR....', '...wwwwwggg...', '...wwwwwggg...', '..wwwkkkkggg..', '..wwkbbbbkgg..', '..wwkbbbbkgg..', '..wwwkkkkggg..', '..wwwwwwwggg..', '..yyyyyyyooo..', '..wwwwwwwggg..', '..wwwwwwwggg..', '.rwwwwwwwgggR.', 'rrwwwwwwwgggRR', 'rrwwwwwwwgggRR', 'rr.wwwwwggg.RR', 'r..kkkkkkkk..R'];
+const PAINT: Record<string, string> = { r: '#e8542c', R: '#a82f14', w: '#fff4dc', g: '#d3bfa6', k: '#2b1237', b: '#7fd0d8', y: '#f5b731', o: '#c88a1c' };
+const disc = (c: C, col: string, x: number, y: number, r: number) => {
+  c.fillStyle = col;
+  for (let j = -r; j <= r; j++) {
+    const w = Math.round(Math.sqrt(r * r - j * j));
+    c.fillRect(Math.round(x) - w, Math.round(y) + j, w * 2, 1);
+  }
+};
+function rocket(c: C, t: number) {
+  box(c, '#2b1237', 0, 0, W, H);
+  // cercles d'affiche autour du soleil
+  disc(c, '#4a1c48', 80, 122, 112);
+  disc(c, '#7c2447', 80, 122, 88);
+  disc(c, '#c23a1a', 80, 122, 64);
+  disc(c, '#ee8a2b', 80, 122, 42);
+  // étoiles qui défilent
+  for (let i = 0; i < 34; i++) {
+    const s = 5 + noise(i + 5) * 22;
+    const y = (noise(i + 60) * H + t * s) % H;
+    if (y < 88) box(c, i % 5 ? '#fff4dc' : '#f5b731', noise(i) * W, y, 1, s > 20 ? 3 : 1);
+  }
+  // planète à anneau : l'avant de l'anneau passe devant
+  const [px, py] = [30, 32 + Math.sin(t * 0.6) * 2];
+  const ring = (front: boolean) => {
+    for (let a = 0; a < 120; a++) {
+      const k = (a / 120) * Math.PI * 2;
+      if (Math.sin(k) > 0 !== front) continue;
+      const [x, y] = [Math.cos(k) * 21, Math.sin(k) * 5 - Math.cos(k) * 5];
+      box(c, a % 30 === Math.floor(t * 8) % 30 ? '#fff4dc' : '#f5b731', px + x, py + y, 2, 2);
+    }
+  };
+  ring(false);
+  disc(c, '#1f8f8a', px, py, 12);
+  box(c, '#2fb0a4', px - 11, py - 4, 20, 2);
+  box(c, '#166b6b', px - 11, py + 3, 21, 3);
+  ring(true);
+  // trou noir et son disque
+  const [bx, by] = [130, 30];
+  disc(c, '#f5b731', bx, by, 11);
+  disc(c, '#fff4dc', bx, by, 9);
+  disc(c, '#12061a', bx, by, 8);
+  for (let x = -20; x <= 20; x += 2) box(c, (x + Math.floor(t * 10) * 2) % 8 ? '#ee8a2b' : '#ffe39a', bx + x, by + x * -0.18, 2, Math.abs(x) > 14 ? 1 : 3);
+  // la fusée, sa flamme et sa fumée
+  const x = 80 + Math.sin(t * 1.1) * 4;
+  const y = 28 + Math.sin(t * 2.2) * 2;
+  for (let i = 0; i < 16; i++) {
+    const k = (t * 0.7 + i / 16) % 1;
+    const r = 2 + Math.round(k * 8);
+    disc(c, k < 0.35 ? '#fff4dc' : '#f3d3a4', x + (noise(i + 3) - 0.5) * k * 46, y + 66 + k * 40, r);
+  }
+  const f = Math.floor(t * 14) % 3;
+  poly(c, '#f5b731', [[x - 10, y + 56], [x + 10, y + 56], [x, y + 78 + f * 4]]);
+  poly(c, '#fff4dc', [[x - 5, y + 56], [x + 5, y + 56], [x, y + 68 + f * 3]]);
+  ROCKET.forEach((r, j) => [...r].forEach((p, i) => p !== '.' && box(c, PAINT[p], Math.round(x) - 21 + i * 3, Math.round(y) + j * 3, 3, 3)));
+}
+
+export const draw: Record<Scene, (c: C, t: number) => void> = { crystal, grass, globe, rocket };

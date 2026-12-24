@@ -26,8 +26,8 @@ function note(freq: number, at: number, len: number, vol = 0.05, type: Oscillato
 /** Le manche claque dans son logement, puis la machine répond. */
 export const tilt = (i: number) => {
   note(140, 0, 0.03, 0.09, 'triangle', 60);
-  note([262, 330, 392][i], 0.04, 0.06, 0.035);
-  note([523, 659, 784][i], 0.1, 0.08, 0.03);
+  note([262, 330, 392, 440][i], 0.04, 0.06, 0.035);
+  note([523, 659, 784, 880][i], 0.1, 0.08, 0.03);
 };
 /** Une pièce, puis trois notes de départ. */
 export const start = () => {
