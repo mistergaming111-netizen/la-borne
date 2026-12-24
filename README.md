@@ -6,7 +6,7 @@ Le portail de trois jeux de devinettes gratuits, présenté comme une borne d'ar
 | --- | --- | --- |
 | **Oracle Hextech** | League of Legends, 23 jeux | `../oracle-hextech/` |
 | **Hautes Herbes** | Pokémon, 20 jeux | `../hautes-herbes/` |
-| **Escales** | Géographie, 18 jeux | `../escales/` |
+| **Escales** | Géographie, 26 jeux | `../escales/` |
 
 Chaque jeu possède un lien de retour vers la borne. Les quatre sites sont faits pour être hébergés côte à côte : les liens sont relatifs, il n'y a aucune adresse à configurer.
 
