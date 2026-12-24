@@ -4,15 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f58fb0" />
-    <meta name="description" content="La Borne : quatre jeux de devinettes gratuits au même endroit. League of Legends, Pokémon, géographie et espace, avec de nouveaux défis chaque jour." />
+    <meta name="description" content="La Borne : quatre univers de jeux gratuits au même endroit. League of Legends, Pokémon, géographie et espace, avec un quadruplé à réussir chaque jour." />
     <title>La Borne</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet" />
+    <link rel="apple-touch-icon" href="./icone.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="La Borne" />
+    <meta property="og:description" content="La Borne : quatre univers de jeux gratuits au même endroit. League of Legends, Pokémon, géographie et espace, avec un quadruplé à réussir chaque jour." />
+    <meta property="og:url" content="%VITE_SITE%" />
+    <meta property="og:image" content="%VITE_SITE%partage.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      html { background: #f58fb0; }
+      .boot { display: grid; place-content: center; justify-items: center; gap: 1.4rem; min-height: 100vh; min-height: 100svh; margin: 0; color: #ffffff; font: 400 clamp(2.2rem,9vw,4rem) Bungee,sans-serif; }
+      .boot i { width: 9rem; height: 5px; background: linear-gradient(#35133f 0 0) 0 0 / 35% 100% no-repeat; animation: boot 1s ease-in-out infinite alternate; }
+      @keyframes boot { to { background-position: 100% 0; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot">La Borne<i></i></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
