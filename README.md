@@ -7,7 +7,7 @@ Le portail de quatre jeux de devinettes gratuits, présenté comme une borne d'a
 | **Oracle Hextech** | League of Legends, 25 jeux | `../oracle-hextech/` |
 | **Hautes Herbes** | Pokémon, 21 jeux | `../hautes-herbes/` |
 | **Escales** | Géographie, 26 jeux | `../escales/` |
-| **Apogée** | Espace, 40 jeux | `../apogee/` |
+| **Apogée** | Espace, 41 jeux | `../apogee/` |
 
 ## Dans la borne
 
