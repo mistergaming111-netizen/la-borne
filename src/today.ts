@@ -18,11 +18,6 @@ const POOL: [prefix: string, Pick[]][] = [
     ['pin', 'epingle', 'L’épingle', 'The pin'], ['flags', 'drapeaux', 'Drapeaux', 'Flags'], ['capitals', 'capitales', 'Capitales', 'Capitals'], ['odd', 'intrus', 'L’intrus', 'Odd one out'],
     ['taste', 'a-table', 'À table', 'At the table'], ['beast', 'menagerie', 'La ménagerie', 'The menagerie'], ['feast', 'jours-de-fete', 'Jours de fête', 'Festival days'],
   ]],
-  ['ap:day:', [
-    ['mystere', 'mystere', 'Astre mystère', 'Mystery object'], ['grosplan', 'gros-plan', 'Gros plan', 'Close-up'], ['hublot', 'hublot', 'Fenêtre d’observation', 'Observation window'], ['indices', 'indices', 'Cinq indices', 'Five clues'],
-    ['vraifou', 'vrai-ou-fou', 'Vrai ou faux', 'True or false'], ['quisuisje', 'qui-suis-je', 'Qui suis-je ?', 'Who am I?'], ['ombres', 'ombres', 'Silhouettes', 'Silhouettes'], ['rangement', 'rangement', 'Classement', 'Ranking'],
-    ['balance', 'balance', 'Gravité de surface', 'Surface gravity'], ['mot', 'mot-secret', 'Mot secret', 'Secret word'], ['trajets', 'trajets', 'Temps de trajet', 'Travel time'],
-  ]],
 ];
 
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -32,7 +27,7 @@ export const shift = (n: number) => {
 };
 /** Chaque jeu parcourt sa liste à son rythme : aucun défi ne revient avant onze jours. */
 const dayNo = (key: string) => Math.round(Date.UTC(+key.slice(0, 4), +key.slice(5, 7) - 1, +key.slice(8)) / 86_400_000);
-const STEP = [3, 5, 7, 4];
+const STEP = [3, 5, 7];
 
 export interface Ticket {
   game: number;
@@ -53,7 +48,7 @@ export function tickets(day = dayKey()): Ticket[] {
   });
 }
 
-/** Les jeux lisent cette fiche pour proposer la suite du quadruplé après une partie. */
+/** Les jeux lisent cette fiche pour proposer la suite du triplé après une partie. */
 export function publish() {
   const names = GAMES.map((g) => g.name);
   localStorage.setItem('bn:today', JSON.stringify({ day: dayKey(), list: tickets().map((t, i) => ({ url: t.url, name: t.name, game: names[i], key: keyOf(i) })) }));

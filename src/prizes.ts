@@ -18,14 +18,14 @@ export const toys = () => get<Record<string, number>>('toys', {});
 export const record = () => get('record', 0);
 export const wins = () => get<string[]>('quads', []);
 
-/** Jours de quadruplé à la suite, en comptant aujourd'hui s'il est déjà fait. */
+/** Jours de triplé à la suite, en comptant aujourd'hui s'il est déjà fait. */
 export function streak() {
   const w = new Set(wins());
   let n = 0;
   for (let i = w.has(dayKey()) ? 0 : 1; w.has(dayKey(shift(-i))); i++) n++;
   return n;
 }
-/** Une capsule dorée par quadruplé, même si on ne revient que le lendemain. */
+/** Une capsule dorée par triplé, même si on ne revient que le lendemain. */
 export function settle() {
   const w = wins();
   let fresh = 0;

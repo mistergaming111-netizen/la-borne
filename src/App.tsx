@@ -145,7 +145,7 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = L('La Borne, quatre jeux de devinettes', 'La Borne, four guessing games');
+    document.title = L('La Borne, trois jeux de devinettes', 'La Borne, three guessing games');
   }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
   // Les défis finis pendant l'absence rapportent leur capsule dorée au retour.
   useEffect(() => {
@@ -204,7 +204,7 @@ export function App() {
 
           <div className="pitch">
             <h1>La Borne</h1>
-            <p className="lead">{L('Quatre jeux de devinettes, gratuits et sans inscription. Tourne le manche, appuie sur le bouton.', 'Four guessing games, free, with no sign-up. Move the stick, press the button.')}</p>
+            <p className="lead">{L('Trois jeux de devinettes, gratuits et sans inscription. Tourne le manche, appuie sur le bouton.', 'Three guessing games, free, with no sign-up. Move the stick, press the button.')}</p>
             <div className="picks" role="group" aria-label={L('Choisir un jeu', 'Pick a game')}>
               {GAMES.map((x, n) => (
                 <button key={x.id} aria-pressed={n === i} style={vars(x)} onClick={() => choose(n)} data-testid={`pick-${x.id}`}>
@@ -250,12 +250,12 @@ export function App() {
 
         <section className="quad" data-testid="quad">
           <div className="quad-head">
-            <h2>{L('Le quadruplé du jour', 'Today’s grand slam')}</h2>
+            <h2>{L('Le triplé du jour', 'Today’s hat-trick')}</h2>
             <p>{left ? L(`Un défi par jeu. Encore ${left} pour gagner une capsule dorée. Prochains défis dans ${clock(msToMidnight())}.`, `One challenge per game. ${left} more to win a golden capsule. New ones in ${clock(msToMidnight())}.`) : L(`C’est fait, ta capsule dorée t’attend plus bas. Prochains défis dans ${clock(msToMidnight())}.`, `All done: your golden capsule is waiting below. New ones in ${clock(msToMidnight())}.`)}{streak() > 1 && ` ${L(`${streak()} jours de suite.`, `${streak()} days in a row.`)}`}</p>
           </div>
           <ol>
             {day.map((t, n) => (
-              <li key={t.url} style={{ ...vars(GAMES[t.game]), '--d': `${[-1.4, 0.8, -0.6, 1.3][n]}deg` } as CSSProperties}>
+              <li key={t.url} style={{ ...vars(GAMES[t.game]), '--d': `${[-1.4, 0.8, -0.6][n]}deg` } as CSSProperties}>
                 <a href={t.url} className={t.done ? 'done' : ''} data-testid="ticket" onClick={() => localStorage.setItem('bn:last', String(t.game))}>
                   <span>{GAMES[t.game].name[lang]}</span>
                   <b>{t.name[lang]}</b>
@@ -301,7 +301,7 @@ export function App() {
         {(scores.length > 0 || record() > 0) && (
           <section className="scores" data-testid="scores">
             <h2>{L('Tes scores', 'Your scores')}</h2>
-            {wins().length > 0 && <p className="quads">{L(`${wins().length} ${wins().length > 1 ? 'quadruplés réussis' : 'quadruplé réussi'}.`, `${wins().length} grand ${wins().length === 1 ? 'slam' : 'slams'} completed.`)}</p>}
+            {wins().length > 0 && <p className="quads">{L(`${wins().length} ${wins().length > 1 ? 'triplés réussis' : 'triplé réussi'}.`, `${wins().length} ${wins().length === 1 ? 'hat-trick' : 'hat-tricks'} completed.`)}</p>}
             <table>
               <thead><tr><th>{L('Jeu', 'Game')}</th><th>{L('Parties', 'Rounds')}</th><th>Points</th></tr></thead>
               <tbody>{record() > 0 && <tr><td>{L('Traversée', 'Crossing')}</td><td>{L('record', 'best')}</td><td>{num(record())}</td></tr>}{scores.map(({ x, p }) => <tr key={x.id}><td>{x.name[lang]}</td><td>{num(p!.played)}</td><td>{num(p!.score)}</td></tr>)}</tbody>

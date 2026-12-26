@@ -100,7 +100,7 @@ h1 { font-size: clamp(3.4rem, 8.6vw, 7.2rem); color: #fff; margin-left: -.03em; 
 .flyers > *, .scores > * { max-width: 1116px; margin-inline: auto; }
 .flyers > * { max-width: 1320px; }
 h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); margin-bottom: 2rem; }
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .grid a { display: flex; flex-direction: column; gap: .7rem; padding: 0 1.4rem 1.4rem; color: var(--g3); background: var(--g1); text-decoration: none; transition: transform .18s; }
 .grid a:nth-child(1) { transform: rotate(-1.2deg); }
 .grid a:nth-child(4) { transform: rotate(1.2deg); }
@@ -146,12 +146,12 @@ button.coin:hover i { background-color: #ff6650; }
 button.quit { font: 400 3.4em/1.2 Silkscreen, monospace; padding: 1em 1.4em; }
 .crt .over { top: 30%; padding: .6em 0; text-align: center; background: rgb(20 4 26 / .82); }
 
-/* Le quadruplé : quatre tickets */
+/* Le triplé : trois tickets */
 .quad { padding: 4.5rem 2rem; background: var(--yellow); }
 .quad > * { max-width: 1116px; margin-inline: auto; }
 .quad h2 { margin-bottom: .8rem; }
 .quad-head p { max-width: 44rem; font-size: 1.15rem; font-weight: 500; }
-.quad ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; margin-top: 2rem; padding: 0; list-style: none; }
+.quad ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; margin-top: 2rem; padding: 0; list-style: none; }
 .quad li { transform: rotate(var(--d)); transition: transform .16s; }
 .quad li:hover { transform: rotate(0) translateY(-5px); }
 .quad a { --hole: radial-gradient(circle at 0 50%, transparent .62rem, #000 .66rem); position: relative; display: flex; flex-direction: column; gap: .35rem; height: 100%; padding: 1.3rem 1.2rem 1.2rem 1.7rem; color: var(--g3); background: var(--g1); text-decoration: none; -webkit-mask: radial-gradient(circle at 0 50%, transparent .7rem, #000 .75rem) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent .7rem, #000 .75rem) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle at 0 50%, transparent .7rem, #000 .75rem) 0 0 / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent .7rem, #000 .75rem) 100% 0 / 51% 100% no-repeat; }

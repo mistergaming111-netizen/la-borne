@@ -75,18 +75,6 @@ export const GAMES: Game[] = [
     colors: ['#1b6ca8', '#ff5a3c', '#ffffff'],
     progress: () => total(json('es:score'), json('es:modes')),
   },
-  {
-    id: 'rocket',
-    repo: 'apogee',
-    port: 5185,
-    name: { fr: 'Apogée', en: 'Apogee' },
-    topic: { fr: 'Espace', en: 'Space' },
-    count: 40,
-    text: { fr: 'Voyage dans l’Univers réel en 3D, de la Terre aux trous noirs et aux galaxies lointaines.', en: 'Travel the real Universe in 3D, from Earth to black holes and distant galaxies.' },
-    also: { fr: 'Avec 17 vraies missions à lancer, une base sur Mars et les 88 constellations.', en: 'With 17 real missions to launch, a base on Mars and all 88 constellations.' },
-    colors: ['#0a0d14', '#ffb454', '#ffffff'],
-    progress: () => total(json('ap:score'), json('ap:modes')),
-  },
 ];
 
 /** Les jeux sont voisins du portail sur le même hébergement, ou sur leur port en local. */
